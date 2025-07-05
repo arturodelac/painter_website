@@ -308,12 +308,15 @@ h2 {
     height: calc(100% - 65px);
   }
 
+  #gallery-inner:hover {
+  animation-play-state: running;
+}
   
 
   .cuadro {
-    max-width: 90vw;
+    max-width: 80vw;
     height: auto;
-    max-height: 600px;
+    max-height: 800px;
   }
 
   .card {
