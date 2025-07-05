@@ -290,6 +290,13 @@ h2 {
     font-size: 18px;
   }
 
+
+  .selected {
+  max-width: 85vw;
+  margin-left: 0px;
+  margin-right: 0px;
+  max-height: 750px;
+}
   .cuadro-full {
     width: 100%;
     max-height: 500px;
