@@ -1,16 +1,13 @@
 import "./styles.css";
 import fwArrow from "./img/icons/fw.png";
 import backArrow from "./img/icons/back.png";
+import { fetchPaintings, urlFor } from "./sanity";
 
 const scrollers = document.querySelectorAll(".gallery");
 const contactoSection = document.getElementById("contacto");
 const homeSection = document.getElementById("home-screen");
 const gallerySection = document.getElementById("full-gallery");
-
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  addAnimation();
-}
-selectedImage();
+const galleryInner = document.getElementById("gallery-inner");
 
 const logo = document.getElementById("logo");
 logo.addEventListener("click", () => {
@@ -41,31 +38,83 @@ galeria.addEventListener("click", () => {
   });
 });
 
+async function initPortfolio() {
+  try {
+    const paintings = await fetchPaintings();
+    renderPaintings(paintings);
+  } catch (error) {
+    console.error("Error loading paintings from Sanity:", error);
+  }
+}
+
+function renderPaintings(paintings) {
+  galleryInner.innerHTML = "";
+  gallerySection.innerHTML = "";
+
+  const homePaintings = paintings.filter((p) => p.showOnHome !== false);
+
+  homePaintings.forEach((painting) => {
+    const img = document.createElement("img");
+    img.classList.add("cuadro");
+    img.src = urlFor(painting.image).height(900).auto("format").quality(85).url();
+    img.alt = painting.title || "";
+    galleryInner.appendChild(img);
+  });
+
+  paintings.forEach((painting, index) => {
+    const img = document.createElement("img");
+    img.classList.add("cuadro-full");
+    img.id = String(index + 1);
+    img.loading = "lazy";
+    img.src = urlFor(painting.image)
+      .width(800)
+      .height(800)
+      .fit("crop")
+      .auto("format")
+      .quality(82)
+      .url();
+    img.dataset.fullSrc = urlFor(painting.image)
+      .width(2000)
+      .auto("format")
+      .quality(90)
+      .url();
+    img.alt = painting.title || "";
+    gallerySection.appendChild(img);
+  });
+
+  if (
+    homePaintings.length > 0 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    addAnimation();
+  }
+  selectedImage();
+  galleryFullImage();
+}
+
 function addAnimation() {
   scrollers.forEach((scroller) => {
     scroller.setAttribute("data-animated", true);
 
-    const scrollerInner = document.getElementById("gallery-inner");
-    const scrollerContent = Array.from(scrollerInner.children);
+    const scrollerContent = Array.from(galleryInner.children);
 
     scrollerContent.forEach((item) => {
       const duplicatedItem = item.cloneNode(true);
       duplicatedItem.setAttribute("aria-hidden", true);
-      scrollerInner.appendChild(duplicatedItem);
+      galleryInner.appendChild(duplicatedItem);
     });
   });
 }
 
 function selectedImage() {
   const cuadros = document.querySelectorAll(".cuadro");
-  const scrollerInner = document.getElementById("gallery-inner");
   let resetTimer;
 
   homeSection.addEventListener("click", (e) => {
     if (e.target === homeSection) {
       clearTimeout(resetTimer);
       cuadros.forEach((cuadro) => cuadro.classList.remove("selected"));
-      scrollerInner.style.animationPlayState = "running";
+      galleryInner.style.animationPlayState = "running";
     }
   });
 
@@ -74,7 +123,7 @@ function selectedImage() {
       clearTimeout(resetTimer);
       cuadros.forEach((c) => c.classList.remove("selected"));
 
-      scrollerInner.style.animationPlayState = "paused";
+      galleryInner.style.animationPlayState = "paused";
       cuadro.classList.add("selected");
 
       setTimeout(() => {
@@ -87,13 +136,11 @@ function selectedImage() {
 
       resetTimer = setTimeout(() => {
         cuadro.classList.remove("selected");
-        scrollerInner.style.animationPlayState = "running";
+        galleryInner.style.animationPlayState = "running";
       }, 5000);
     });
   });
 }
-
-galleryFullImage();
 
 function galleryFullImage() {
   const cuadrosFull = document.querySelectorAll(".cuadro-full");
@@ -116,7 +163,8 @@ function galleryFullImage() {
 
       const displayImg = document.createElement("img");
       displayImg.classList.add("overlay-img");
-      displayImg.src = cuadro.src;
+      displayImg.src = cuadro.dataset.fullSrc || cuadro.src;
+      displayImg.alt = cuadro.alt;
 
       overlay.append(back, displayImg, forward);
       document.getElementById("web-app").appendChild(overlay);
@@ -127,7 +175,8 @@ function galleryFullImage() {
         currentIndex = newIndex;
         const target = document.getElementById(String(currentIndex));
         if (target) {
-          displayImg.src = target.src;
+          displayImg.src = target.dataset.fullSrc || target.src;
+          displayImg.alt = target.alt;
         }
       }
 
@@ -151,3 +200,5 @@ function galleryFullImage() {
     });
   });
 }
+
+initPortfolio();
