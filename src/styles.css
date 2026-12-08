@@ -277,12 +277,31 @@ h2 {
   padding: 32px;
 }
 
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 75vw;
+  max-height: 90vh;
+}
+
 .overlay-img {
-  max-height: 88vh;
+  max-height: 82vh;
   max-width: 75vw;
   width: auto;
   height: auto;
   object-fit: contain;
+}
+
+.overlay-title {
+  margin-top: 12px;
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4f4ea;
+  user-select: none;
 }
 
 .icons {
@@ -410,8 +429,17 @@ h2 {
     gap: 12px;
   }
 
+  .overlay-content {
+    max-width: 72vw;
+  }
+
   .overlay-img {
     max-width: 72vw;
-    max-height: 80vh;
+    max-height: 76vh;
+  }
+
+  .overlay-title {
+    font-size: 16px;
+    margin-top: 10px;
   }
 }

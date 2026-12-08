@@ -177,12 +177,21 @@ function galleryFullImage() {
       forward.src = fwArrow;
       forward.classList.add("icons");
 
+      const content = document.createElement("figure");
+      content.classList.add("overlay-content");
+
       const displayImg = document.createElement("img");
       displayImg.classList.add("overlay-img");
       displayImg.src = cuadro.dataset.fullSrc || cuadro.src;
       displayImg.alt = cuadro.alt;
 
-      overlay.append(back, displayImg, forward);
+      const caption = document.createElement("figcaption");
+      caption.classList.add("overlay-title");
+      caption.textContent = cuadro.alt || "";
+      caption.style.display = cuadro.alt ? "block" : "none";
+
+      content.append(displayImg, caption);
+      overlay.append(back, content, forward);
       document.getElementById("web-app").appendChild(overlay);
 
       function showImage(newIndex) {
@@ -193,6 +202,8 @@ function galleryFullImage() {
         if (target) {
           displayImg.src = target.dataset.fullSrc || target.src;
           displayImg.alt = target.alt;
+          caption.textContent = target.alt || "";
+          caption.style.display = target.alt ? "block" : "none";
         }
       }
 
