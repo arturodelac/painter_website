@@ -127,20 +127,53 @@ a {
 }
 
 /* Uniform height for all images on the main page */
+.cuadro-item {
+  position: relative;
+  flex-shrink: 0;
+  transition: margin 0.25s ease;
+}
+
+.cuadro-item.selected {
+  margin-left: 160px;
+  margin-right: 160px;
+}
+
 .cuadro {
   height: 52vh;
   width: auto;
   max-width: none;
   object-fit: cover;
   scroll-margin: 0;
-  transition: height 0.25s ease, margin 0.25s ease;
+  transition: height 0.25s ease;
   cursor: pointer;
 }
 
-.cuadro.selected {
+.cuadro-item.selected .cuadro {
   height: 72vh;
-  margin-left: 160px;
-  margin-right: 160px;
+}
+
+.cuadro-title {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Lato", sans-serif;
+  font-weight: 200;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.38);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  user-select: none;
+}
+
+.cuadro-item.selected .cuadro-title {
+  opacity: 1;
 }
 
 /* Full Gallery Grid */
@@ -295,10 +328,18 @@ h2 {
     height: 46vh;
   }
 
-  .cuadro.selected {
-    height: 62vh;
+  .cuadro-item.selected {
     margin-left: 48px;
     margin-right: 48px;
+  }
+
+  .cuadro-item.selected .cuadro {
+    height: 62vh;
+  }
+
+  .cuadro-title {
+    font-size: 18px;
+    top: calc(100% + 10px);
   }
 
   .card {
@@ -350,10 +391,18 @@ h2 {
     height: 42vh;
   }
 
-  .cuadro.selected {
-    height: 55vh;
+  .cuadro-item.selected {
     margin-left: 0;
     margin-right: 0;
+  }
+
+  .cuadro-item.selected .cuadro {
+    height: 55vh;
+  }
+
+  .cuadro-title {
+    font-size: 15px;
+    top: calc(100% + 8px);
   }
 
   .overlay {

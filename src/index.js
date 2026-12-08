@@ -54,11 +54,23 @@ function renderPaintings(paintings) {
   const homePaintings = paintings.filter((p) => p.showOnHome !== false);
 
   homePaintings.forEach((painting) => {
+    const figure = document.createElement("figure");
+    figure.classList.add("cuadro-item");
+
     const img = document.createElement("img");
     img.classList.add("cuadro");
     img.src = urlFor(painting.image).height(900).auto("format").quality(85).url();
     img.alt = painting.title || "";
-    galleryInner.appendChild(img);
+    figure.appendChild(img);
+
+    if (painting.title && painting.title.trim()) {
+      const caption = document.createElement("figcaption");
+      caption.classList.add("cuadro-title");
+      caption.textContent = painting.title.trim();
+      figure.appendChild(caption);
+    }
+
+    galleryInner.appendChild(figure);
   });
 
   paintings.forEach((painting, index) => {
@@ -110,27 +122,28 @@ function addAnimation() {
 }
 
 function selectedImage() {
-  const cuadros = document.querySelectorAll(".cuadro");
+  const items = document.querySelectorAll(".cuadro-item");
   let resetTimer;
 
   homeSection.addEventListener("click", (e) => {
-    if (e.target === homeSection) {
+    if (e.target === homeSection || e.target === galleryInner) {
       clearTimeout(resetTimer);
-      cuadros.forEach((cuadro) => cuadro.classList.remove("selected"));
+      items.forEach((item) => item.classList.remove("selected"));
       galleryInner.style.animationPlayState = "running";
     }
   });
 
-  cuadros.forEach((cuadro) => {
-    cuadro.addEventListener("click", () => {
+  items.forEach((item) => {
+    const img = item.querySelector(".cuadro");
+    img.addEventListener("click", () => {
       clearTimeout(resetTimer);
-      cuadros.forEach((c) => c.classList.remove("selected"));
+      items.forEach((other) => other.classList.remove("selected"));
 
       galleryInner.style.animationPlayState = "paused";
-      cuadro.classList.add("selected");
+      item.classList.add("selected");
 
       setTimeout(() => {
-        cuadro.scrollIntoView({
+        item.scrollIntoView({
           behavior: "smooth",
           inline: "center",
           block: "center",
@@ -138,7 +151,7 @@ function selectedImage() {
       }, 250);
 
       resetTimer = setTimeout(() => {
-        cuadro.classList.remove("selected");
+        item.classList.remove("selected");
         galleryInner.style.animationPlayState = "running";
       }, 5000);
     });
