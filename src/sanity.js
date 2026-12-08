@@ -21,6 +21,10 @@ export async function fetchPaintings() {
   const query = `*[_type == "painting" && defined(image.asset)] | order(coalesce(order, 999999) asc, _createdAt desc) {
     _id,
     title,
+    technique,
+    dimensions,
+    price,
+    sold,
     order,
     showOnHome,
     image

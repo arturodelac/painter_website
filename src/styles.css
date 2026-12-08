@@ -256,6 +256,20 @@ h2 {
   font-weight: 300;
 }
 
+.contact-link {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.contact-link:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+}
+
 #profile {
   height: 100%;
   width: auto;
@@ -352,21 +366,90 @@ h2 {
 }
 
 .overlay-img {
-  max-height: 82vh;
+  max-height: 78vh;
   max-width: 75vw;
   width: auto;
   height: auto;
   object-fit: contain;
 }
 
-.overlay-title {
+.overlay-footer {
+  width: 100%;
   margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.overlay-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.overlay-title {
   font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 24px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #f4f4ea;
+  user-select: none;
+}
+
+.overlay-meta {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: rgba(244, 244, 234, 0.72);
+  user-select: none;
+}
+
+.overlay-inquire {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid rgba(244, 244, 234, 0.75);
+  color: #f4f4ea;
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.overlay-inquire:hover {
+  background-color: #f4f4ea;
+  color: #1a1a1a;
+  border-color: #f4f4ea;
+}
+
+.wa-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.overlay-sold {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(244, 244, 234, 0.4);
+  color: rgba(244, 244, 234, 0.65);
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   user-select: none;
 }
 
@@ -444,7 +527,21 @@ h2 {
     font-size: 16px;
   }
 
-  #profile {
+  .contact-link {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.contact-link:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+}
+
+#profile {
     max-width: 256px;
     height: auto;
   }
@@ -507,11 +604,26 @@ h2 {
 
   .overlay-img {
     max-width: 72vw;
-    max-height: 76vh;
+    max-height: 68vh;
+  }
+
+  .overlay-footer {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
   }
 
   .overlay-title {
     font-size: 16px;
-    margin-top: 10px;
+  }
+
+  .overlay-meta {
+    font-size: 12px;
+  }
+
+  .overlay-inquire,
+  .overlay-sold {
+    font-size: 12px;
+    padding: 6px 12px;
   }
 }
