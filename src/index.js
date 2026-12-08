@@ -5,6 +5,15 @@ import { fetchPaintings, urlFor } from "./sanity";
 
 const WHATSAPP_NUMBER = "528113872495";
 const SITE_URL = "https://lucyarascon.com";
+const WHATSAPP_SVG =
+  '<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.64 5.51L2 22l4.64-1.57A10 10 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.95-4.3-5.1-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.08.12.08.72-.17 1.4z"/></svg>';
+
+function buildWhatsAppUrl(title) {
+  const message = title
+    ? `Hola Luz, me interesa la obra "${title}" que vi en ${SITE_URL}`
+    : `Hola Luz, me interesa una obra que vi en ${SITE_URL}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 const scrollers = document.querySelectorAll(".gallery");
 const contactoSection = document.getElementById("contacto");
@@ -66,12 +75,49 @@ function renderPaintings(paintings) {
     img.alt = painting.title || "";
     figure.appendChild(img);
 
-    if (painting.title && painting.title.trim()) {
-      const caption = document.createElement("figcaption");
-      caption.classList.add("cuadro-title");
-      caption.textContent = painting.title.trim();
-      figure.appendChild(caption);
+    const caption = document.createElement("figcaption");
+    caption.classList.add("cuadro-caption");
+
+    const titleText = (painting.title || "").trim();
+
+    if (painting.sold) {
+      const soldBadge = document.createElement("span");
+      soldBadge.classList.add("cuadro-sold");
+      soldBadge.textContent = "Vendido";
+      caption.appendChild(soldBadge);
+    } else {
+      const inquireBtn = document.createElement("a");
+      inquireBtn.classList.add("cuadro-inquire");
+      inquireBtn.href = buildWhatsAppUrl(titleText);
+      inquireBtn.target = "_blank";
+      inquireBtn.rel = "noopener noreferrer";
+      inquireBtn.innerHTML = `${WHATSAPP_SVG}<span>Me interesa</span>`;
+      caption.appendChild(inquireBtn);
     }
+
+    const info = document.createElement("div");
+    info.classList.add("cuadro-info");
+
+    if (titleText) {
+      const titleEl = document.createElement("div");
+      titleEl.classList.add("cuadro-title");
+      titleEl.textContent = titleText;
+      info.appendChild(titleEl);
+    }
+
+    const metaParts = [painting.technique, painting.dimensions, painting.price]
+      .map((v) => (v || "").trim())
+      .filter(Boolean);
+
+    if (metaParts.length > 0) {
+      const metaEl = document.createElement("div");
+      metaEl.classList.add("cuadro-meta");
+      metaEl.textContent = metaParts.join(" · ");
+      info.appendChild(metaEl);
+    }
+
+    caption.appendChild(info);
+    figure.appendChild(caption);
 
     galleryInner.appendChild(figure);
   });
@@ -161,7 +207,7 @@ function selectedImage() {
       resetTimer = setTimeout(() => {
         item.classList.remove("selected");
         galleryInner.style.animationPlayState = "running";
-      }, 5000);
+      }, 8000);
     });
   });
 }
@@ -193,13 +239,6 @@ function galleryFullImage() {
 
       const stage = document.createElement("div");
       stage.classList.add("overlay-stage");
-
-      function buildWhatsAppUrl(title) {
-        const message = title
-          ? `Hola Luz, me interesa la obra "${title}" que vi en ${SITE_URL}`
-          : `Hola Luz, me interesa una obra que vi en ${SITE_URL}`;
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }
 
       function createSlide(target) {
         const content = document.createElement("figure");
@@ -254,8 +293,7 @@ function galleryFullImage() {
           inquireBtn.href = buildWhatsAppUrl(titleText);
           inquireBtn.target = "_blank";
           inquireBtn.rel = "noopener noreferrer";
-          inquireBtn.innerHTML =
-            '<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.88 1.64 5.51L2 22l4.64-1.57A10 10 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.95-4.3-5.1-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.08.12.08.72-.17 1.4z"/></svg><span>Me interesa</span>';
+          inquireBtn.innerHTML = `${WHATSAPP_SVG}<span>Me interesa</span>`;
           footer.appendChild(inquireBtn);
         }
 
