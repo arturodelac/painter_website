@@ -59,7 +59,7 @@ function renderPaintings(paintings) {
 
     const img = document.createElement("img");
     img.classList.add("cuadro");
-    img.src = urlFor(painting.image).height(900).auto("format").quality(85).url();
+    img.src = urlFor(painting.image).height(750).auto("format").quality(78).url();
     img.alt = painting.title || "";
     figure.appendChild(img);
 
@@ -79,16 +79,16 @@ function renderPaintings(paintings) {
     img.id = String(index + 1);
     img.loading = "lazy";
     img.src = urlFor(painting.image)
-      .width(800)
-      .height(800)
+      .width(600)
+      .height(600)
       .fit("crop")
       .auto("format")
-      .quality(82)
+      .quality(76)
       .url();
     img.dataset.fullSrc = urlFor(painting.image)
-      .width(2000)
+      .width(1400)
       .auto("format")
-      .quality(90)
+      .quality(80)
       .url();
     img.alt = painting.title || "";
     gallerySection.appendChild(img);
@@ -169,6 +169,12 @@ function galleryFullImage() {
       const overlay = document.createElement("div");
       overlay.classList.add("overlay");
 
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.classList.add("overlay-close");
+      closeBtn.setAttribute("aria-label", "Cerrar");
+      closeBtn.innerHTML = "&times;";
+
       const back = document.createElement("img");
       back.src = backArrow;
       back.classList.add("icons");
@@ -177,35 +183,88 @@ function galleryFullImage() {
       forward.src = fwArrow;
       forward.classList.add("icons");
 
-      const content = document.createElement("figure");
-      content.classList.add("overlay-content");
+      const stage = document.createElement("div");
+      stage.classList.add("overlay-stage");
 
-      const displayImg = document.createElement("img");
-      displayImg.classList.add("overlay-img");
-      displayImg.src = cuadro.dataset.fullSrc || cuadro.src;
-      displayImg.alt = cuadro.alt;
+      function createSlide(target) {
+        const content = document.createElement("figure");
+        content.classList.add("overlay-content");
 
-      const caption = document.createElement("figcaption");
-      caption.classList.add("overlay-title");
-      caption.textContent = cuadro.alt || "";
-      caption.style.display = cuadro.alt ? "block" : "none";
+        const displayImg = document.createElement("img");
+        displayImg.classList.add("overlay-img");
+        displayImg.src = target.dataset.fullSrc || target.src;
+        displayImg.alt = target.alt;
 
-      content.append(displayImg, caption);
-      overlay.append(back, content, forward);
+        content.appendChild(displayImg);
+
+        if (target.alt) {
+          const caption = document.createElement("figcaption");
+          caption.classList.add("overlay-title");
+          caption.textContent = target.alt;
+          content.appendChild(caption);
+        }
+
+        return content;
+      }
+
+      let currentSlide = createSlide(cuadro);
+      stage.appendChild(currentSlide);
+
+      overlay.append(closeBtn, back, stage, forward);
       document.getElementById("web-app").appendChild(overlay);
 
-      function showImage(newIndex) {
+      const preloaded = new Set();
+      function preloadIndex(idx) {
+        let wrapped = idx;
+        if (wrapped < 1) wrapped = totalImages;
+        if (wrapped > totalImages) wrapped = 1;
+        const target = document.getElementById(String(wrapped));
+        const src = target && (target.dataset.fullSrc || target.src);
+        if (src && !preloaded.has(src)) {
+          preloaded.add(src);
+          const loader = new Image();
+          loader.src = src;
+        }
+      }
+
+      function preloadNeighbors(idx) {
+        preloadIndex(idx + 1);
+        preloadIndex(idx - 1);
+        preloadIndex(idx + 2);
+      }
+
+      function showImage(newIndex, direction) {
         if (newIndex < 1) newIndex = totalImages;
         if (newIndex > totalImages) newIndex = 1;
         currentIndex = newIndex;
         const target = document.getElementById(String(currentIndex));
-        if (target) {
-          displayImg.src = target.dataset.fullSrc || target.src;
-          displayImg.alt = target.alt;
-          caption.textContent = target.alt || "";
-          caption.style.display = target.alt ? "block" : "none";
-        }
+        if (!target) return;
+
+        const outgoing = currentSlide;
+        const incoming = createSlide(target);
+        const enterClass =
+          direction >= 0 ? "slide-enter-right" : "slide-enter-left";
+        const exitClass =
+          direction >= 0 ? "slide-exit-left" : "slide-exit-right";
+
+        incoming.classList.add(enterClass);
+        stage.appendChild(incoming);
+
+        // Force reflow so the browser registers the starting position before animating
+        void incoming.offsetWidth;
+
+        incoming.classList.remove(enterClass);
+        outgoing.classList.add(exitClass);
+        currentSlide = incoming;
+
+        setTimeout(() => {
+          outgoing.remove();
+        }, 320);
+
+        preloadNeighbors(currentIndex);
       }
+
+      preloadNeighbors(currentIndex);
 
       function closeOverlay() {
         document.removeEventListener("keydown", handleKeydown);
@@ -213,15 +272,16 @@ function galleryFullImage() {
       }
 
       function handleKeydown(e) {
-        if (e.key === "ArrowLeft") showImage(currentIndex - 1);
-        if (e.key === "ArrowRight") showImage(currentIndex + 1);
+        if (e.key === "ArrowLeft") showImage(currentIndex - 1, -1);
+        if (e.key === "ArrowRight") showImage(currentIndex + 1, 1);
         if (e.key === "Escape") closeOverlay();
       }
 
-      back.addEventListener("click", () => showImage(currentIndex - 1));
-      forward.addEventListener("click", () => showImage(currentIndex + 1));
+      closeBtn.addEventListener("click", closeOverlay);
+      back.addEventListener("click", () => showImage(currentIndex - 1, -1));
+      forward.addEventListener("click", () => showImage(currentIndex + 1, 1));
       overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeOverlay();
+        if (e.target === overlay || e.target === stage) closeOverlay();
       });
       document.addEventListener("keydown", handleKeydown);
     });
