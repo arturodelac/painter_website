@@ -4,43 +4,41 @@ import backArrow from "./img/icons/back.png";
 
 const scrollers = document.querySelectorAll(".gallery");
 const contactoSection = document.getElementById("contacto");
-const homeSection = document.getElementById("gallery-inner");
+const homeSection = document.getElementById("home-screen");
 const gallerySection = document.getElementById("full-gallery");
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   addAnimation();
-  selectedImage();
 }
+selectedImage();
 
 const logo = document.getElementById("logo");
 logo.addEventListener("click", () => {
   contactoSection.style.display = "none";
-  homeSection.style.display = "flex";
   gallerySection.style.display = "none";
-  gallerySection.style.transform = "scale(.01)";
-  contactoSection.style.transform = "scale(.01)";
-
-  setTimeout(() => (contactoSection.style.transform = "scale(1)"), 50);
+  homeSection.style.display = "flex";
 });
 
 const contacto = document.getElementById("nav-link-2");
 contacto.addEventListener("click", () => {
-  contactoSection.style.display = "flex";
   homeSection.style.display = "none";
   gallerySection.style.display = "none";
-  gallerySection.style.transform = "scale(.01)";
-
-  setTimeout(() => (contactoSection.style.transform = "scale(1)"), 50);
+  contactoSection.style.display = "flex";
+  contactoSection.style.transform = "scale(0.98)";
+  requestAnimationFrame(() => {
+    contactoSection.style.transform = "scale(1)";
+  });
 });
 
 const galeria = document.getElementById("nav-link-1");
-
 galeria.addEventListener("click", () => {
-  gallerySection.style.display = "flex";
   homeSection.style.display = "none";
-  contactoSection.style.transform = "scale(.01)";
   contactoSection.style.display = "none";
-  setTimeout(() => (gallerySection.style.transform = "scale(1)"), 1);
+  gallerySection.style.display = "grid";
+  gallerySection.style.transform = "scale(0.98)";
+  requestAnimationFrame(() => {
+    gallerySection.style.transform = "scale(1)";
+  });
 });
 
 function addAnimation() {
@@ -58,27 +56,27 @@ function addAnimation() {
   });
 }
 
-//makes image larger in home screen gallery
-
 function selectedImage() {
   const cuadros = document.querySelectorAll(".cuadro");
   const scrollerInner = document.getElementById("gallery-inner");
+  let resetTimer;
 
-  const home = document.getElementById("home-screen");
-
-  home.addEventListener("click",(e)=>{
-    if (e.target == home){
-    cuadros.forEach((cuadro)=>{
-      cuadro.classList.remove("selected");
-        scrollerInner.setAttribute("style", "animation-play-state:running;");
-    })}
-  })
-
+  homeSection.addEventListener("click", (e) => {
+    if (e.target === homeSection) {
+      clearTimeout(resetTimer);
+      cuadros.forEach((cuadro) => cuadro.classList.remove("selected"));
+      scrollerInner.style.animationPlayState = "running";
+    }
+  });
 
   cuadros.forEach((cuadro) => {
     cuadro.addEventListener("click", () => {
-      scrollerInner.setAttribute("style", "animation-play-state:paused;");
+      clearTimeout(resetTimer);
+      cuadros.forEach((c) => c.classList.remove("selected"));
+
+      scrollerInner.style.animationPlayState = "paused";
       cuadro.classList.add("selected");
+
       setTimeout(() => {
         cuadro.scrollIntoView({
           behavior: "smooth",
@@ -86,9 +84,10 @@ function selectedImage() {
           block: "center",
         });
       }, 250);
-      setTimeout(() => {
+
+      resetTimer = setTimeout(() => {
         cuadro.classList.remove("selected");
-        scrollerInner.setAttribute("style", "animation-play-state:running;");
+        scrollerInner.style.animationPlayState = "running";
       }, 5000);
     });
   });
@@ -98,99 +97,57 @@ galleryFullImage();
 
 function galleryFullImage() {
   const cuadrosFull = document.querySelectorAll(".cuadro-full");
+  const totalImages = cuadrosFull.length;
+
   cuadrosFull.forEach((cuadro) => {
     cuadro.addEventListener("click", () => {
-      const overlay = document
-        .getElementById("web-app")
-        .appendChild(document.createElement("div"));
+      let currentIndex = Number(cuadro.id);
+
+      const overlay = document.createElement("div");
       overlay.classList.add("overlay");
-      let cuadroDos = cuadro.cloneNode();
-      //adds forward and back icon
+
       const back = document.createElement("img");
       back.src = backArrow;
+      back.classList.add("icons");
+
       const forward = document.createElement("img");
       forward.src = fwArrow;
-      back.classList.add("icons");
       forward.classList.add("icons");
-      overlay.appendChild(back);
-      overlay.appendChild(cuadroDos);
-      overlay.appendChild(forward);
-      cuadroDos.style.maxHeight = "100%";
-      cuadroDos.style.aspectRatio="auto"
-      cuadroDos.style.width = "75%";
-      forward.addEventListener("click", () => {
-        const index = cuadroDos.id;
-        cuadroDos.remove();
-        cuadroDos = document.getElementById(Number(index) + 1).cloneNode();
-        overlay.appendChild(back);
-        overlay.appendChild(cuadroDos);
-        overlay.appendChild(forward);
-        cuadroDos.style.maxHeight = "100%";
-        cuadroDos.style.aspectRatio="auto"
-        cuadroDos.style.width = "75%";
-      });
-      back.addEventListener("click", () => {
-        const index = cuadroDos.id;
-        cuadroDos.remove();
-        cuadroDos = document.getElementById(Number(index) - 1).cloneNode();
-        overlay.appendChild(back);
-        overlay.appendChild(cuadroDos);
-        overlay.appendChild(forward);
-        cuadroDos.style.maxHeight = "100%";
-        cuadroDos.style.aspectRatio="auto"
-        cuadroDos.style.width = "75%";
-      });
 
+      const displayImg = document.createElement("img");
+      displayImg.classList.add("overlay-img");
+      displayImg.src = cuadro.src;
 
-      overlay.addEventListener("click",(e)=>{
-    if (e.target == overlay){
-        cuadroDos.remove();
-            overlay.remove();
-            back.remove();
-            forward.remove();
-    }
-  })
+      overlay.append(back, displayImg, forward);
+      document.getElementById("web-app").appendChild(overlay);
 
-      document.addEventListener("keydown", (e) => {
-        
-        if (e.key == "ArrowLeft") {
-          const index = cuadroDos.id;
-          if (index > 1) {
-            cuadroDos.remove();
-            cuadroDos = document.getElementById(Number(index) - 1).cloneNode();
-            overlay.appendChild(back);
-            overlay.appendChild(cuadroDos);
-            overlay.appendChild(forward);
-            cuadroDos.style.maxHeight = "100%";
-            cuadroDos.style.aspectRatio="auto"
-            cuadroDos.style.width = "75%";
-          }
+      function showImage(newIndex) {
+        if (newIndex < 1) newIndex = totalImages;
+        if (newIndex > totalImages) newIndex = 1;
+        currentIndex = newIndex;
+        const target = document.getElementById(String(currentIndex));
+        if (target) {
+          displayImg.src = target.src;
         }
-        if (e.key == "ArrowRight") {
-          const index = cuadroDos.id;
-          if (index < 23) {
-            cuadroDos.remove();
-            cuadroDos = document.getElementById(Number(index) + 1).cloneNode();
-            overlay.appendChild(back);
-            overlay.appendChild(cuadroDos);
-            overlay.appendChild(forward);
-            cuadroDos.style.maxHeight = "100%";
-            cuadroDos.style.aspectRatio="auto"
-            cuadroDos.style.width = "75%";
-          }
-        }
-        if (e.key == "Escape") {
-            cuadroDos.remove();
-            overlay.remove();
-            back.remove();
-            forward.remove();
-          }
+      }
 
+      function closeOverlay() {
+        document.removeEventListener("keydown", handleKeydown);
+        overlay.remove();
+      }
 
+      function handleKeydown(e) {
+        if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+        if (e.key === "ArrowRight") showImage(currentIndex + 1);
+        if (e.key === "Escape") closeOverlay();
+      }
 
-    
-
+      back.addEventListener("click", () => showImage(currentIndex - 1));
+      forward.addEventListener("click", () => showImage(currentIndex + 1));
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) closeOverlay();
       });
+      document.addEventListener("keydown", handleKeydown);
     });
   });
 }
