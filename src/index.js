@@ -97,6 +97,9 @@ function addAnimation() {
     scroller.setAttribute("data-animated", true);
 
     const scrollerContent = Array.from(galleryInner.children);
+    const secondsPerPainting = 5.2;
+    const duration = Math.max(20, Math.round(scrollerContent.length * secondsPerPainting));
+    galleryInner.style.animationDuration = `${duration}s`;
 
     scrollerContent.forEach((item) => {
       const duplicatedItem = item.cloneNode(true);
