@@ -9,6 +9,19 @@
       content="Portafolio y galería de pinturas originales de Luz A. Rascón. Explora la colección y consulta disponibilidad directamente."
     />
     <link rel="canonical" href="https://lucyarascon.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        background-color: #f4f4ea;
+        margin: 0;
+      }
+    </style>
 
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website" />
@@ -52,44 +65,74 @@
   </head>
   <body>
     <div id="web-app">
-      <section class="nav-bar">
-        <a class="nav-links" id="nav-link-1">GALERIA</a>
-        <img id="logo" src="./img/logo.png" height="92" alt="Luz A. Rascón" />
-        <a class="nav-links" id="nav-link-2">CONTACTO</a>
-      </section>
+      <header class="nav-bar">
+        <button
+          type="button"
+          class="nav-links"
+          id="nav-link-1"
+          data-view="gallery"
+        >
+          GALERÍA
+        </button>
+        <button
+          type="button"
+          class="logo-btn"
+          id="logo-btn"
+          data-view="home"
+          aria-label="Inicio — Luz A. Rascón"
+        >
+          <img id="logo" src="./img/logo.png" height="92" alt="Luz A. Rascón" />
+        </button>
+        <button
+          type="button"
+          class="nav-links"
+          id="nav-link-2"
+          data-view="contact"
+        >
+          CONTACTO
+        </button>
+      </header>
 
-      <section class="gallery" id="home-screen">
-        <div id="gallery-inner"></div>
-      </section>
+      <main class="views">
+        <section class="gallery" id="home-screen" aria-label="Obras destacadas">
+          <div id="gallery-inner"></div>
+        </section>
 
-      <section id="full-gallery"></section>
+        <section id="full-gallery" aria-label="Galería completa"></section>
 
-      <section id="contacto">
-        <div class="card">
-          <div class="text-container">
-            <div class="title-contact">
-              <h1>Luz A. Rascón</h1>
+        <section id="contacto" aria-label="Contacto">
+          <div class="card">
+            <div class="text-container">
+              <div class="title-contact">
+                <h1>Luz A. Rascón</h1>
+              </div>
+              <div class="text">
+                <h2>
+                  <a
+                    class="contact-link"
+                    href="https://wa.me/528113872495"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >8113872495</a
+                  >
+                </h2>
+                <h2>
+                  <a class="contact-link" href="mailto:lucyadlc@gmail.com"
+                    >lucyadlc@gmail.com</a
+                  >
+                </h2>
+              </div>
             </div>
-            <div class="text">
-              <h2>
-                <a
-                  class="contact-link"
-                  href="https://wa.me/528113872495"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >8113872495</a
-                >
-              </h2>
-              <h2>
-                <a class="contact-link" href="mailto:lucyadlc@gmail.com"
-                  >lucyadlc@gmail.com</a
-                >
-              </h2>
-            </div>
+            <img
+              id="profile"
+              src="./img/profile.JPG"
+              alt="Luz A. Rascón"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-          <img id="profile" src="./img/profile.JPG" alt="Luz A. Rascón" />
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   </body>
 </html>

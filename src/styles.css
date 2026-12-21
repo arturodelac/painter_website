@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
-
 *,
 *::before,
 *::after {
@@ -17,7 +15,12 @@
   }
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
+  font-family: "Lato", sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   background-color: #f4f4ea;
@@ -40,24 +43,18 @@ select {
   font: inherit;
 }
 
-a {
-  font-family: "Lato", sans-serif;
-  font-weight: 200;
-  font-size: 28px;
-  cursor: pointer;
-  user-select: none;
-}
-
 #web-app {
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-#logo {
-  height: 92px;
-  width: auto;
-  cursor: pointer;
+.views {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .nav-bar {
@@ -69,6 +66,31 @@ a {
   flex-shrink: 0;
 }
 
+.nav-links {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-weight: 100;
+  font-size: 28px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+#logo {
+  height: 92px;
+  width: auto;
+}
+
 #nav-link-1 {
   margin-right: auto;
 }
@@ -77,12 +99,68 @@ a {
   margin-left: auto;
 }
 
+.nav-links:focus-visible,
+.logo-btn:focus-visible,
+.cuadro-full-btn:focus-visible,
+.cuadro-inquire:focus-visible,
+.contact-link:focus-visible,
+.status-retry:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 4px;
+}
+
+.overlay-close:focus-visible,
+.overlay-nav:focus-visible,
+.overlay-inquire:focus-visible {
+  outline: 2px solid #f4f4ea;
+  outline-offset: 4px;
+}
+
+/* Status Messages (loading / error / empty) */
+.status-message {
+  flex: 1;
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  text-align: center;
+  font-weight: 300;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.status-retry {
+  background: none;
+  padding: 7px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  color: rgba(0, 0, 0, 0.65);
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-retry:hover {
+  background-color: #1a1a1a;
+  color: #f4f4ea;
+  border-color: #1a1a1a;
+}
+
 /* Home Carousel */
 .gallery {
   display: flex;
   align-items: center;
-  width: 100vw;
-  height: calc(100vh - 109px);
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   overflow-x: scroll;
   overflow-y: hidden;
   transition: 0.5s;
@@ -118,8 +196,11 @@ a {
   width: max-content;
   display: flex;
   align-items: center;
-  animation: scroll 120s infinite linear;
   gap: 1em;
+}
+
+.gallery[data-animated="true"] #gallery-inner {
+  animation: scroll 120s infinite linear;
 }
 
 #gallery-inner:hover {
@@ -171,6 +252,15 @@ a {
   pointer-events: auto;
 }
 
+.cuadro-caption:not(:has(.cuadro-meta)) {
+  align-items: center;
+}
+
+.cuadro-caption:not(:has(.cuadro-meta)) .cuadro-inquire,
+.cuadro-caption:not(:has(.cuadro-meta)) .cuadro-sold {
+  margin-top: 0;
+}
+
 .cuadro-info {
   display: flex;
   flex-direction: column;
@@ -185,7 +275,6 @@ a {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 22px;
   line-height: 1.05;
@@ -200,7 +289,6 @@ a {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 13px;
   line-height: 1.3;
@@ -214,10 +302,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  margin-top: 4px;
   padding: 6px 14px;
   border: 1px solid rgba(0, 0, 0, 0.35);
   color: rgba(0, 0, 0, 0.65);
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -236,10 +324,10 @@ a {
 
 .cuadro-sold {
   display: inline-block;
+  margin-top: 4px;
   padding: 5px 12px;
   border: 1px solid rgba(0, 0, 0, 0.25);
   color: rgba(0, 0, 0, 0.45);
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -251,17 +339,32 @@ a {
 
 /* Full Gallery Grid */
 #full-gallery {
-  transform: translateZ(0);
   transition: transform 0.4s ease;
   transform: scale(0.98);
   display: none;
+  flex: 1;
+  min-height: 0;
   grid-template-columns: repeat(3, 1fr);
+  align-content: start;
   gap: 32px;
   overflow-y: auto;
-  height: calc(100vh - 109px);
   width: 100%;
   padding: 48px 128px;
   scrollbar-width: none;
+}
+
+#full-gallery:has(> .status-message) {
+  align-content: center;
+}
+
+.cuadro-full-btn {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
 .cuadro-full {
@@ -269,26 +372,27 @@ a {
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  cursor: pointer;
   transition: opacity 0.2s ease;
 }
 
-.cuadro-full:hover {
+.cuadro-full-btn:hover .cuadro-full {
   opacity: 0.88;
 }
 
 /* Contact Section */
 #contacto {
   display: none;
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: calc(100vh - 109px);
-  justify-content: center;
-  align-items: center;
+  overflow-y: auto;
+  padding: 24px 0;
   transition: transform 0.4s ease;
   transform: scale(0.98);
 }
 
 .card {
+  margin: auto;
   padding: 32px;
   display: flex;
   border: 1px solid #000;
@@ -300,7 +404,6 @@ a {
 }
 
 h1 {
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 64px;
 }
@@ -325,12 +428,10 @@ h1 {
 }
 
 h2 {
-  font-family: "Lato", sans-serif;
   font-weight: 300;
 }
 
 .contact-link {
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: inherit;
   color: inherit;
@@ -372,8 +473,7 @@ h2 {
   background: none;
   border: none;
   color: #f4f4ea;
-  font-family: "Lato", sans-serif;
-  font-weight: 200;
+  font-weight: 100;
   font-size: 42px;
   line-height: 1;
   cursor: pointer;
@@ -386,6 +486,23 @@ h2 {
 .overlay-close:hover {
   opacity: 1;
   transform: scale(1.08);
+}
+
+.overlay-nav {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.overlay-nav:hover {
+  opacity: 1;
 }
 
 .overlay-stage {
@@ -432,13 +549,8 @@ h2 {
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .overlay-content {
-    transition: none;
-  }
-}
-
 .overlay-img {
+  align-self: center;
   max-height: 78vh;
   max-width: 75vw;
   width: auto;
@@ -455,6 +567,15 @@ h2 {
   gap: 16px;
 }
 
+.overlay-footer:not(:has(.overlay-meta)) {
+  align-items: center;
+}
+
+.overlay-footer:not(:has(.overlay-meta)) .overlay-inquire,
+.overlay-footer:not(:has(.overlay-meta)) .overlay-sold {
+  margin-top: 0;
+}
+
 .overlay-info {
   display: flex;
   flex-direction: column;
@@ -463,7 +584,6 @@ h2 {
 }
 
 .overlay-title {
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 24px;
   line-height: 1.05;
@@ -474,7 +594,6 @@ h2 {
 }
 
 .overlay-meta {
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 14px;
   line-height: 1.3;
@@ -487,10 +606,10 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-top: 4px;
   padding: 7px 16px;
   border: 1px solid rgba(244, 244, 234, 0.75);
   color: #f4f4ea;
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -515,10 +634,10 @@ h2 {
 
 .overlay-sold {
   display: inline-block;
+  margin-top: 4px;
   padding: 6px 14px;
   border: 1px solid rgba(244, 244, 234, 0.4);
   color: rgba(244, 244, 234, 0.65);
-  font-family: "Lato", sans-serif;
   font-weight: 300;
   font-size: 13px;
   letter-spacing: 0.1em;
@@ -531,7 +650,6 @@ h2 {
 .icons {
   width: 32px;
   filter: brightness(0) invert(1);
-  cursor: pointer;
   flex-shrink: 0;
   user-select: none;
 }
@@ -547,18 +665,12 @@ h2 {
     height: 48px;
   }
 
-  a {
+  .nav-links {
     font-size: 18px;
   }
 
   .nav-bar {
     padding: 8px 16px;
-  }
-
-  .gallery,
-  #full-gallery,
-  #contacto {
-    height: calc(100vh - 65px);
   }
 
   #full-gallery {
@@ -602,7 +714,8 @@ h2 {
   .card {
     flex-direction: column;
     width: 90%;
-    height: 80%;
+    height: auto;
+    min-height: 75%;
     min-width: 200px;
     justify-content: space-between;
     align-items: center;
@@ -616,21 +729,7 @@ h2 {
     font-size: 16px;
   }
 
-  .contact-link {
-  font-family: "Lato", sans-serif;
-  font-weight: 300;
-  font-size: inherit;
-  color: inherit;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.contact-link:hover {
-  opacity: 0.65;
-  text-decoration: underline;
-}
-
-#profile {
+  #profile {
     max-width: 256px;
     height: auto;
   }
@@ -671,7 +770,8 @@ h2 {
     height: 50vh;
   }
 
-  .cuadro-caption {
+  .cuadro-caption,
+  .cuadro-caption:not(:has(.cuadro-meta)) {
     top: calc(100% + 8px);
     flex-direction: column-reverse;
     align-items: flex-end;
@@ -686,9 +786,18 @@ h2 {
     font-size: 11px;
   }
 
+  .cuadro-inquire,
+  .cuadro-sold {
+    margin-top: 0;
+  }
+
   .overlay {
     padding: 16px;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .overlay-nav {
+    padding: 4px;
   }
 
   .overlay-close {
@@ -706,8 +815,10 @@ h2 {
     max-height: 68vh;
   }
 
-  .overlay-footer {
+  .overlay-footer,
+  .overlay-footer:not(:has(.overlay-meta)) {
     flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
     margin-top: 10px;
   }
@@ -722,7 +833,28 @@ h2 {
 
   .overlay-inquire,
   .overlay-sold {
+    margin-top: 0;
     font-size: 12px;
     padding: 6px 12px;
+  }
+}
+
+/* Keep explicit click-selection pause above mobile hover override */
+#gallery-inner.is-paused,
+#gallery-inner.is-paused:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery[data-animated="true"] #gallery-inner {
+    animation: none;
+  }
+
+  .overlay-content,
+  #full-gallery,
+  #contacto,
+  .cuadro-item,
+  .cuadro {
+    transition: none;
   }
 }
